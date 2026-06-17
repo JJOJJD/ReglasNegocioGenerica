@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "name": "Alice Johnson",
+    "email": "alice.johnson@example.com",
+    "course": "Computer Science",
+    "age": 20,
+    "grade": 9.5,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 2,
+    "name": "Bob Smith",
+    "email": "bob.smith@example.com",
+    "course": "Mathematics",
+    "age": 21,
+    "grade": 6.8,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 3,
+    "name": "Charlie Brown",
+    "email": "charlie.brown@example.com",
+    "course": "Physics",
+    "age": 22,
+    "grade": 7.5,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 4,
+    "name": "Diana Prince",
+    "email": "diana.prince@example.com",
+    "course": "Chemistry",
+    "age": 19,
+    "grade": 11.2,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 5,
+    "name": "Evan Wright",
+    "email": "evan.wright@example.com",
+    "course": "Biology",
+    "age": 20,
+    "grade": 5.4,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 6,
+    "name": "Fiona Gallagher",
+    "email": "fiona.gallagher@example.com",
+    "course": "Literature",
+    "age": 23,
+    "grade": 8.0,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 7,
+    "name": "George Harrison",
+    "email": "george.harrison@example.com",
+    "course": "Music",
+    "age": 21,
+    "grade": 9.0,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 8,
+    "name": "Hannah Abbott",
+    "email": "hannah.abbott@example.com",
+    "course": "History",
+    "age": 20,
+    "grade": 7.0,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 9,
+    "name": "Ian Malcolm",
+    "email": "ian.malcolm@example.com",
+    "course": "Geology",
+    "age": 24,
+    "grade": 4.5,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  },
+  {
+    "id": 10,
+    "name": "Julia Roberts",
+    "email": "julia.roberts@example.com",
+    "course": "Drama",
+    "age": 22,
+    "grade": 10.0,
+    "nota": 0,
+    "passed": false,
+    "average": 0
+  }
+]

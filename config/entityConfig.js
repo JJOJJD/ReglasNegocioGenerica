@@ -1,36 +1,40 @@
 const entityConfig = {
-  name: "SoccerPlayer",
-  collection: "soccerplayers",
-  apiPrefix: "/sports",
-  routePath: "/soccerPlayers",
+  name: "Student",
+  collection: "students",
+  apiPrefix: "/academy",
+  routePath: "/students",
   fields: {
     id: { type: "Number", unique: true, required: false },
     name: { type: "String", required: true },
-    team: { type: "String", required: false },
-    position: { type: "String", required: false },
-    nationality: { type: "String", required: false },
-    year: { type: "Number", required: true },
-    goals: { type: "Number", required: true },
-    año: { type: "Number", required: false },
-    goles: { type: "Number", required: false }
+    email: { type: "String", required: false },
+    course: { type: "String", required: false },
+    age: { type: "Number", required: false },
+    grade: { type: "Number", required: true },
+    nota: { type: "Number", required: false },
+    passed: { type: "Boolean", required: false },
+    average: { type: "Number", required: false }
   },
   validate(data) {
-    if (data.year < 1800 || data.year > 2100) {
-      throw new Error("Year must be a valid year");
+    if (data.grade < 0) {
+      throw new Error("Grade cannot be negative");
     }
-    if (data.goals < 0) {
-      throw new Error("Goals cannot be negative");
+    if (data.age !== undefined && data.age < 0) {
+      throw new Error("Age cannot be negative");
     }
   },
   calculations: {
     onSave(data) {
-      data.año = Number(data.year);
-      data.goles = Number(data.goals);
+      const inputGrade = Number(data.grade);
+      data.nota = inputGrade > 10 ? 10 : inputGrade;
+      data.passed = data.nota >= 7;
     },
     onList(items) {
-      items.sort((a, b) => (b.goles || 0) - (a.goles || 0));
+      const total = items.reduce((sum, item) => sum + (item.nota || 0), 0);
+      const avg = items.length > 0 ? Number((total / items.length).toFixed(2)) : 0;
+      items.sort((a, b) => (b.nota || 0) - (a.nota || 0));
       return items.map((item, index) => {
         item.rank = index + 1;
+        item.average = avg;
         return item;
       });
     },
@@ -38,19 +42,17 @@ const entityConfig = {
       return item;
     }
   },
-  listCalculationPath: "/ranking",
+  listCalculationPath: "/average",
   seedDataPath: "./data/initialData.json",
   testMockData: {
-    name: "Lionel Messi",
-    team: "Inter Miami",
-    position: "Forward",
-    nationality: "Argentina",
-    year: 2025,
-    goals: 35
+    name: "Alice Johnson",
+    email: "alice.johnson@example.com",
+    course: "Computer Science",
+    age: 20,
+    grade: 9.5
   },
   testUpdateMockData: {
-    year: 2026,
-    goals: 40
+    grade: 8.0
   }
 };
 
